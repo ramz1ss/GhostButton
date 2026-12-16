@@ -1,0 +1,1 @@
+document.getElementById('working').addEventListener('click',()=>{document.getElementById('details').textContent='Your demo account has three projects.'});fetch('/demo/api/revenue').then(r=>{if(!r.ok)document.getElementById('api').textContent='Revenue service unavailable'});setTimeout(()=>{throw new Error('Demo analytics failed to initialize')},100);
