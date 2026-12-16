@@ -20,7 +20,7 @@ class OfflineTests(unittest.TestCase):
         for width in (1440,390):
             p=self.browser.new_page(viewport={'width':width,'height':900})
             try:
-                html=(STATIC/'index.html').read_text().replace('<link rel="stylesheet" href="/style.css">','<style>'+(STATIC/'style.css').read_text()+'</style>').replace('<script src="/app.js"></script>','<script>'+(STATIC/'app.js').read_text()+'</script>')
+                html=(STATIC/'index.html').read_text(encoding='utf-8').replace('<link rel="stylesheet" href="/style.css">','<style>'+(STATIC/'style.css').read_text(encoding='utf-8')+'</style>').replace('<script src="/app.js"></script>','<script>'+(STATIC/'app.js').read_text(encoding='utf-8')+'</script>')
                 p.set_content(html);p.evaluate('''() => render({url:'https://example.test',duration_seconds:2,score:81,counts:{error:1,warning:1,review:1},issues:[{severity:'error',title:'Network failure',evidence:'HTTP 503',url:'https://example.test'}],checks:[{name:'Page load',status:'passed',detail:'HTTP 200'}],limitations:['Fixture']})''')
                 self.assertEqual(p.locator('#score').inner_text(),'81');self.assertEqual(p.locator('.finding').count(),1);p.select_option('#filter','warning');self.assertEqual(p.locator('.finding').count(),0);self.assertLessEqual(p.evaluate('document.documentElement.scrollWidth'),width)
             finally:p.close()
