@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostButton Playground</title>
+  <link rel="stylesheet" href="/playground.css">
+  <script src="/playground.js" defer></script>
+</head>
+<body>
+<header><a href="/">◉ GhostButton</a><span>LOCAL FIXTURE LAB</span></header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">GHOSTBUTTON / PLAYGROUND</p>
+    <h1>Looks good. <em>Does it work?</em></h1>
+    <p>Eleven reproducible browser scenarios. Some work, some fail, and some need human judgment. Reload the page to reset all interactions.</p>
+    <a class="reset" href="/playground">Reset playground ↻</a>
+  </section>
+  <section class="grid" aria-label="Interaction fixtures">
+    <article><h2>Dead button</h2><p>Should have a visible effect; intentionally has no handler.</p><button id="dead" data-ghost-safe="true" type="button">Apply changes</button><output>Not applied</output></article>
+    <article><h2>Client-side update</h2><p>Updates the interface without making a request.</p><button id="client" data-ghost-safe="true" type="button">Show details</button><output id="client-result" aria-live="polite">Details hidden</output></article>
+    <article><h2>Successful request</h2><p>Calls a local endpoint returning HTTP 200.</p><button id="api-success" data-ghost-safe="true" type="button">Fetch account</button><output id="success-result" aria-live="polite">Ready</output></article>
+    <article><h2>Failed request</h2><p>Calls a local endpoint returning HTTP 503.</p><button id="api-failure" data-ghost-safe="true" type="button">Fetch inventory</button><output id="failure-result" aria-live="polite">Ready</output></article>
+    <article><h2>Working modal</h2><p>Opens an accessible native dialog without a request.</p><button id="modal" data-ghost-safe="true" type="button">Open settings</button><dialog id="settings"><h2>Settings</h2><p>Your local settings dialog is open.</p><button id="close-modal" type="button">Close</button></dialog></article>
+    <article><h2>Broken navigation</h2><p>A same-origin destination deliberately returns HTTP 404.</p><a id="broken-link" class="action" href="/playground/missing">View invoices ↗</a></article>
+    <article><h2>Failed form submission</h2><p>A harmless GET form submits fixture data and receives HTTP 422.</p><form data-ghost-safe="true" action="/playground/form" method="get"><label for="fixture-code">Fixture code</label><input id="fixture-code" name="code" value="test" required><button id="form-failure" data-ghost-safe="true" type="submit">Submit form</button></form></article>
+    <article><h2>Runtime exception</h2><p>Throws an uncaught JavaScript error on activation.</p><button id="runtime" data-ghost-safe="true" type="button">Run calculation</button></article>
+    <article><h2>Persistent loading</h2><p>Starts a loading indicator that intentionally never settles.</p><button id="loading" data-ghost-safe="true" type="button">Load activity</button><div id="loading-result" aria-live="polite">Ready</div></article>
+    <article><h2>Unfinished content</h2><p>The following section contains intentionally unfinished copy.</p><p id="placeholder" class="sample">Lorem ipsum dolor sit amet.</p></article>
+    <article class="wide"><h2>Mobile layout overflow</h2><p>This fixed-width panel intentionally extends beyond a narrow viewport.</p><div id="overflow" class="overflow-fixture">Fixed-width panel · 640 px</div></article>
+  </section>
+</main>
+<footer>GhostButton Playground · Disposable local data only · RAMZISS</footer>
+</body>
+</html>
