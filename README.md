@@ -6,6 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-a88aff)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Status](https://img.shields.io/badge/status-early%20preview-orange)
+[![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-a88aff)](CHANGELOG.md)
 
 **Your website looks finished. Is it?**
 
@@ -14,6 +15,21 @@
 </div>
 
 GhostButton is a local-first, open-source reality check for websites. It opens an authorized web app in a real Chromium browser, gathers evidence of observable failures and flags suspicious unfinished UI. Built for AI-assisted developers, indie hackers, founders and QA teams. No API key. No account. No subscription.
+
+## What's new in v0.2.0 — GhostButton Playground
+
+> **Don't just trust the detector. Test it yourself.** The new dedicated Playground is an independent, reproducible fixture lab for validating GhostButton's accuracy.
+
+| New capability | What's improved |
+| --- | --- |
+| **11 test scenarios** | Dead buttons, working UI, success/failure requests, modals, broken links, forms, runtime errors, loading, placeholders and responsive overflow. |
+| **Intelligent detection** | Client-side interactions without network requests can pass. Unresponsive or ambiguous interactions are marked inconclusive. |
+| **Evidence-first reports** | Expected vs. actual behavior, screenshots, network activity, console errors and actionable recommendations. |
+| **Automated verification** | Desktop and mobile regression coverage; 12 tests passed on Ubuntu, Windows and macOS in the verified v0.2.0 workflow. |
+
+**[Explore the Playground ↓](#ghostbutton-playground)** · [Example audit report](docs/playground-example.md) · [Verified CI run & audit artifacts](https://github.com/ramz1ss/GhostButton/actions/runs/50041441670) · [Full changelog](CHANGELOG.md)
+
+Built in response to community feedback on X. Thank you for helping make GhostButton more trustworthy.
 
 ![Illustrative GhostButton dashboard](docs/dashboard.svg)
 
