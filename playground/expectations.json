@@ -1,0 +1,14 @@
+[
+  {"selector":"#dead","kind":"interaction","classification":"unresponsive","status":"inconclusive","viewports":["desktop","mobile"],"expected":"No observable effect; manual verification required."},
+  {"selector":"#client","kind":"interaction","classification":"client_side","status":"pass","viewports":["desktop","mobile"],"expected":"Details appear; no network requests."},
+  {"selector":"#api-success","kind":"interaction","classification":"network_success","status":"pass","viewports":["desktop","mobile"],"expected":"GET /playground/api/success returns 200."},
+  {"selector":"#api-failure","kind":"interaction","classification":"network_failure","status":"fail","viewports":["desktop","mobile"],"expected":"GET /playground/api/failure returns 503."},
+  {"selector":"#modal","kind":"interaction","classification":"client_side","status":"pass","viewports":["desktop","mobile"],"expected":"Native dialog opens; no network requests."},
+  {"selector":"#broken-link","kind":"link","classification":"broken_link","status":"fail","viewports":["desktop"],"expected":"HEAD /playground/missing returns 404."},
+  {"selector":"#form-failure","kind":"interaction","classification":"network_failure","status":"fail","viewports":["desktop","mobile"],"expected":"GET form submission returns 422."},
+  {"selector":"#runtime","kind":"interaction","classification":"runtime_error","status":"fail","viewports":["desktop","mobile"],"expected":"Uncaught JavaScript exception."},
+  {"selector":"#loading","kind":"interaction","classification":"loading_pending","status":"inconclusive","viewports":["desktop","mobile"],"expected":"Visible busy indicator persists past the observation deadline."},
+  {"selector":"#placeholder","kind":"content","classification":"placeholder","status":"inconclusive","viewports":["desktop","mobile"],"expected":"Placeholder copy needs review."},
+  {"kind":"layout","classification":"layout_fits","status":"pass","viewports":["desktop"],"expected":"Fixed-width panel fits the desktop viewport."},
+  {"kind":"layout","classification":"layout_overflow","status":"fail","viewports":["mobile"],"expected":"Fixed-width panel exceeds 390px viewport."}
+]

@@ -9,7 +9,7 @@
 
 **Your website looks finished. Is it?**
 
-[Quick start](#quick-start) · [Features](#what-ghostbutton-checks) · [CLI](#command-line) · [Roadmap](#roadmap) · [Contribute](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Features](#what-ghostbutton-checks) · [Playground](#ghostbutton-playground) · [CLI](#command-line) · [Roadmap](#roadmap) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -48,7 +48,7 @@ python -m playwright install chromium
 python -m ghostbutton serve
 ```
 
-Open **http://127.0.0.1:8765**. Select **Try the deliberately broken demo** to run the scanner against the included test site. Or enter a URL you own or have permission to test.
+Open **http://127.0.0.1:8765**. Select **Audit Playground** to scan the dedicated fixture, or **Try the deliberately broken demo** for the original test site. Or enter a URL you own or have permission to test.
 
 On Linux, install missing browser dependencies using `python -m playwright install --with-deps chromium`. Set `GHOSTBUTTON_CHROMIUM` if you need to override the Chromium executable.
 
@@ -69,7 +69,50 @@ In a disposable test app, mark known harmless buttons:
 <button data-ghost-safe="true">Show details</button>
 ```
 
-Enable `--probe` or the dashboard checkbox. The scanner compares URL, DOM, scroll, requests, dialogs and popups after a click. No visible change within 500 ms is a **review finding**, not proof of a defect. Form-associated and unmarked buttons are excluded.
+Enable `--probe` or the dashboard checkbox. GhostButton compares visible text, control state, URL, scroll, dialogs, popups, runtime exceptions and relevant network activity during a 1.2-second observation window, on desktop and mobile. A client-side change without a request is a valid observed response. An unresponsive control or persistent loading state is **inconclusive**, not proof of a defect. Unmarked controls are excluded; forms require explicit opt-in on both the button and its GET form. Non-read requests are still blocked, and blocked writes are not classified as server failures.
+
+## GhostButton Playground
+
+A dedicated, deterministic fixture lab for evaluating the detector independently.
+Launch the existing local dashboard and visit **http://127.0.0.1:8765/playground**.
+Try any scenario manually; reload to reset. Select **Audit Playground** in the
+dashboard for a real report, or run this in another terminal:
+
+```bash
+python -m ghostbutton scan http://127.0.0.1:8765/playground --authorized --probe --json report.json --screenshot capture.png
+```
+
+The JSON includes per-observation expected and actual behavior, pass/fail/inconclusive
+status, classification, network activity, console/runtime errors, before/after
+evidence (embedded JPEGs), and actionable recommendations. Reports can contain
+sensitive data; review them before sharing.
+
+| Scenario | Expected detector result |
+| --- | --- |
+| Dead button | Inconclusive — unresponsive |
+| Client-side UI update | Pass — client-side |
+| API returns 200 | Pass — network success |
+| API returns 503 | Fail — network failure |
+| Modal opens | Pass — client-side |
+| Broken link | Fail — HEAD returns 404 |
+| Failed GET form | Fail — HTTP 422 |
+| Uncaught JavaScript exception | Fail — runtime error |
+| Infinite loading | Inconclusive — loading pending |
+| Placeholder copy | Inconclusive — placeholder |
+| Mobile horizontal overflow | Fail on mobile; pass on desktop |
+
+The [independent fixture oracle](playground/expectations.json) is used by regression
+tests, not by the scanner. See the [example audit](docs/playground-example.md)
+and actual per-OS audit artifacts from [GitHub Actions](https://github.com/ramz1ss/GhostButton/actions/workflows/test.yml).
+A fixture audit can contain deliberate failures while the regression suite passes.
+Observations reflect browser signals, not the intended business outcome. Requests
+are attributed by their initiation within the observation window; background
+tasks can still confound results. Loading is detected from newly visible semantic
+busy/progress indicators or pending relevant requests, not every custom spinner.
+
+**Community credit:** Inspired by feedback on RAMZISS's GhostButton article on X,
+suggesting a small fixture site to distinguish a dead button, a client-side
+update and a failed request. Thank you for helping improve the project!
 
 ## How it works
 
@@ -95,16 +138,16 @@ Only test authorized targets, preferably staging with disposable data. Non-read 
 python -m unittest discover -s tests -v
 ```
 
-The bundled browser tests cover the deliberately broken demo and offline fixtures. See [verification notes](docs/verification.md) and the GitHub Actions workflow for current test status.
+The bundled browser tests cover the original demo, offline fixtures and the Playground oracle on desktop/mobile. CI tests Ubuntu, Windows and macOS and uploads a measured Playground audit per OS. See [verification notes](docs/verification.md) and the GitHub Actions workflow for current test status.
 
 ## Roadmap
 
 - [ ] Multi-page scanning with route allowlists
 - [ ] User-defined interaction scripts and assertions
-- [ ] Per-finding screenshot evidence
+- [x] Per-interaction screenshot evidence
 - [ ] Optional source-code analysis for suspected mock data
 - [ ] Authenticated staging sessions
-- [ ] CI report artifacts and browser extension
+- [ ] Browser extension
 
 Contributions and reproducible bug reports are welcome. See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and [Changelog](CHANGELOG.md).
 

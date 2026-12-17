@@ -20,9 +20,13 @@ def make_server(port=8765):
         def do_GET(self):
             if not self._host_ok():return self._send(403,{'error':'Invalid host'})
             path=urlsplit(self.path).path
-            if path=='/api/session':return self._send(200,{'token':token,'demo_url':f'http://127.0.0.1:{self.server.server_port}/demo'})
+            if path=='/favicon.ico':return self._send(204,b'','image/x-icon')
+            if path=='/api/session':return self._send(200,{'token':token,'demo_url':f'http://127.0.0.1:{self.server.server_port}/demo','playground_url':f'http://127.0.0.1:{self.server.server_port}/playground'})
             if path=='/demo/api/revenue':return self._send(503,{'error':'Demo service unavailable'})
-            files={'/':'index.html','/style.css':'style.css','/app.js':'app.js','/demo':'demo.html','/demo.js':'demo.js'}
+            if path=='/playground/api/success':return self._send(200,{'account':'fixture'})
+            if path=='/playground/api/failure':return self._send(503,{'error':'Intentional fixture outage'})
+            if path=='/playground/form':return self._send(422,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form rejected</title><body><h1>Form rejected</h1><p>HTTP 422: intentional fixture rejection.</p><a href="/playground">Return to Playground</a></body></html>','text/html; charset=utf-8')
+            files={'/playground':'playground.html','/playground.css':'playground.css','/playground.js':'playground.js','/':'index.html','/style.css':'style.css','/app.js':'app.js','/demo':'demo.html','/demo.js':'demo.js'}
             if path in files:
                 f=STATIC/files[path];typ={'html':'text/html','css':'text/css','js':'application/javascript'}[f.suffix[1:]]
                 return self._send(200,f.read_bytes(),typ+'; charset=utf-8')

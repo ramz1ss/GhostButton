@@ -10,3 +10,5 @@ dist/
 report.json
 capture.png
 .DS_Store
+
+playground-reports/

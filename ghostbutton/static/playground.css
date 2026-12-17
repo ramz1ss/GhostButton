@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b0c12;--panel:#151622;--ink:#efeff8;--muted:#a9adc2;--accent:#b99cff;--line:#303247}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px clamp(18px,5vw,70px);border-bottom:1px solid var(--line);background:#11121a}
+header a{font-size:21px;font-weight:800;letter-spacing:-.7px}
+header span,.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:700;color:var(--accent)}
+a{color:var(--accent);text-decoration:none}
+main,footer{max-width:1280px;margin:auto;padding:25px clamp(18px,5vw,60px)}
+.intro{padding:30px 0 34px}
+h1{font-size:clamp(42px,6vw,78px);line-height:1.05;letter-spacing:-.055em;margin:10px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+p{color:var(--muted);margin:8px 0 16px}
+.intro p{max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+h2{margin:0;font-size:18px;letter-spacing:-.02em}
+button,.action{display:inline-block;background:var(--accent);color:#140b27;padding:10px 15px;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+output,#loading-result{display:block;margin-top:12px;color:#d4d6e7}
+label{display:block;color:var(--muted);font-size:13px}
+input{display:block;width:100%;margin:5px 0 12px;padding:9px;border:1px solid var(--line);border-radius:6px;background:#0d0e17;color:var(--ink);font:inherit}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--accent);border-radius:14px;padding:26px;max-width:calc(100% - 32px)}
+dialog::backdrop{background:#000b}
+.sample{padding:12px;border:1px dashed var(--line);border-radius:8px}
+.wide{grid-column:1/-1}
+.overflow-fixture{width:640px;height:85px;display:grid;place-items:center;border:1px dashed var(--accent);border-radius:8px;background:#28223b;color:#d7c8ff}
+[aria-busy=true]::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:8px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{color:var(--muted);font-size:12px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}header span{font-size:9px}.intro{padding:16px 0 28px}}
