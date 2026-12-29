@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:8765/playground",
+  "score": 88,
+  "probe": true,
+  "issues": [
+    {
+      "severity": "error",
+      "title": "Interaction network failure"
+    }
+  ],
+  "observations": [
+    {
+      "viewport": "desktop",
+      "selector": "#details",
+      "status": "pass",
+      "classification": "client_side",
+      "kind": "interaction"
+    },
+    {
+      "viewport": "desktop",
+      "selector": "#save",
+      "status": "fail",
+      "classification": "network_failure",
+      "kind": "interaction"
+    },
+    {
+      "viewport": "mobile",
+      "selector": "#help",
+      "status": "inconclusive",
+      "classification": "unresponsive",
+      "kind": "interaction"
+    }
+  ],
+  "example": "Synthetic subset for report comparison only"
+}

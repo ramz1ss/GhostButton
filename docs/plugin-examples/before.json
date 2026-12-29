@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:8765/playground",
+  "score": 100,
+  "probe": true,
+  "issues": [],
+  "observations": [
+    {
+      "viewport": "desktop",
+      "selector": "#details",
+      "status": "pass",
+      "classification": "client_side",
+      "kind": "interaction"
+    },
+    {
+      "viewport": "desktop",
+      "selector": "#save",
+      "status": "pass",
+      "classification": "network_success",
+      "kind": "interaction"
+    },
+    {
+      "viewport": "mobile",
+      "selector": "#help",
+      "status": "inconclusive",
+      "classification": "unresponsive",
+      "kind": "interaction"
+    },
+    {
+      "viewport": "mobile",
+      "selector": "#search",
+      "status": "pass",
+      "classification": "client_side",
+      "kind": "interaction"
+    }
+  ],
+  "example": "Synthetic subset for report comparison only"
+}

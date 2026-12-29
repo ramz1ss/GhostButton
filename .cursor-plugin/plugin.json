@@ -1,0 +1,11 @@
+{
+  "name": "ramziss-ghostbutton",
+  "version": "0.2.0",
+  "description": "Review website interactions on desktop and mobile. Run the local Playground, summarize GhostButton JSON reports and compare evidence across builds.",
+  "author": {"name": "RAMZISS"},
+  "license": "MIT",
+  "homepage": "https://github.com/ramz1ss/GhostButton",
+  "repository": "https://github.com/ramz1ss/GhostButton",
+  "keywords": ["ghostbutton","ramziss-ghostbutton","ui-testing"],
+  "logo": "assets/ghostbutton.png"
+}

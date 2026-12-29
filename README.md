@@ -8,6 +8,10 @@
 ![Status](https://img.shields.io/badge/status-early%20preview-orange)
 [![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-a88aff)](CHANGELOG.md)
 
+[![Grok Build plugin](https://img.shields.io/badge/Grok_Build-plugin-9871ff)](#grok-build-plugin)
+[![Commands](https://img.shields.io/badge/commands-4-9871ff)](commands)
+[![Playground scenarios](https://img.shields.io/badge/playground-11_scenarios-9871ff)](playground/expectations.json)
+
 **Your website looks finished. Is it?**
 
 [Quick start](#quick-start) · [Features](#what-ghostbutton-checks) · [Playground](#ghostbutton-playground) · [CLI](#command-line) · [Roadmap](#roadmap) · [Contribute](CONTRIBUTING.md)
@@ -15,6 +19,35 @@
 </div>
 
 GhostButton is a local-first, open-source reality check for websites. It opens an authorized web app in a real Chromium browser, gathers evidence of observable failures and flags suspicious unfinished UI. Built for AI-assisted developers, indie hackers, founders and QA teams. No API key. No account. No subscription.
+
+## Grok Build plugin
+
+<img src="assets/ghostbutton.png" width="88" align="right" alt="GhostButton plugin logo">
+
+**Did the fix work, or did the test stop seeing the button?** Compare two reports from the same page. GhostButton keeps missing observations separate from passing checks.
+
+| Command | What you get |
+| --- | --- |
+| `/ghost-scan` | A desktop and mobile check of a disposable local test page. Passive by default. |
+| `/ghost-playground` | A local practice run with intentionally broken and working controls. |
+| `/ghost-report` | A summary of one local JSON report, including inconclusive observations. |
+| `/ghost-diff` | New failures, newly passing observations and gaps in coverage between two reports. |
+
+This repository contains the [plugin manifest](.cursor-plugin/plugin.json) and [skill](skills/ghostbutton/SKILL.md). Load the repository in a compatible plugin client. Check its command list for namespace prefixes. Installing the Python scanner alone does not register plugin commands.
+
+**Try it without a browser.** Open this repository with the plugin enabled and ask:
+
+> Use /ghost-diff to compare docs/plugin-examples/before.json with docs/plugin-examples/after.json. What failed, and what stopped being observed?
+
+The synthetic example has one new desktop failure and one missing mobile observation. Reproduce the comparison with Python 3.10+ from the repository root:
+
+```bash
+python -I skills/ghostbutton/scripts/review.py docs/plugin-examples/before.json docs/plugin-examples/after.json
+```
+
+Report review uses only the Python standard library. Supply regular JSON files up to 32 MiB each. Comparison matches observations by viewport, kind and selector, or by viewport for page layout. Compare the same URL, probe setting and link budget. Changed selectors, background requests and missing coverage require human review. Row numbers start at 1. Exit 0 indicates successful analysis even if failures were found. Exit 2 indicates invalid input or an unavailable scan.
+
+For browser commands, follow [Quick start](#quick-start) first. Run the client with access to that virtual environment. The plugin uses the installed scanner on loopback test pages. Scanned pages may load external assets. Keep reports and screenshots private. The report helper omits URLs, labels, screenshots and request logs from its output. No API key, telemetry, MCP server or automatic hook is added. Client integration testing is pending.
 
 ## What's new in v0.2.0 — GhostButton Playground
 
